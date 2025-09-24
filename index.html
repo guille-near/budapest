@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budapest Romántico - Feliz Aniversario</title>
+
+    <!-- Meta Description -->
+    <meta name="description" content="Descubre la magia del Danubio en Budapest. Una escapada romántica perfecta para celebrar vuestro aniversario con paquetes únicos y experiencias inolvidables.">
+
+    <!-- Meta Keywords -->
+    <meta name="keywords" content="Budapest, viaje romántico, aniversario, Danubio, Castillo de Buda, Puente de las Cadenas, baños termales, escapada romántica, turismo Budapest">
+
+    <!-- Author -->
+    <meta name="author" content="Feliz Aniversario">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://guillermo.github.io/budapest/">
+    <meta property="og:title" content="Budapest Romántico - Feliz Aniversario">
+    <meta property="og:description" content="Descubre la magia del Danubio en Budapest. Una escapada romántica perfecta para celebrar vuestro aniversario.">
+    <meta property="og:image" content="https://guillermo.github.io/budapest/budapest-og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="Feliz Aniversario">
+    <meta property="og:locale" content="es_ES">
+
+    <!-- Twitter Card -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://guillermo.github.io/budapest/">
+    <meta property="twitter:title" content="Budapest Romántico - Feliz Aniversario">
+    <meta property="twitter:description" content="Descubre la magia del Danubio en Budapest. Una escapada romántica perfecta para celebrar vuestro aniversario.">
+    <meta property="twitter:image" content="https://guillermo.github.io/budapest/budapest-og.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #d4336a;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #d4336a;
+        }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                        url('https://images.unsplash.com/photo-1541849546-216549ae216d?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b6b, #d4336a);
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 10px 30px rgba(212, 51, 106, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 51, 106, 0.4);
+        }
+
+        .section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .section:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(45deg, #ff6b6b, #d4336a);
+            margin: 20px auto;
+        }
+
+        .attractions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .attraction-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .attraction-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .card-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .card-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.4));
+        }
+
+        .card-content {
+            padding: 2rem;
+        }
+
+        .card-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #d4336a;
+        }
+
+        .card-content p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 3rem 0;
+        }
+
+        .gallery-item {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.3));
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover::before {
+            opacity: 0.8;
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem;
+            color: white;
+            font-weight: bold;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+        }
+
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+
+        .experiences {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .experiences .section-title {
+            color: white;
+        }
+
+        .experience-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .experience-item {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+
+        .experience-item:hover {
+            transform: scale(1.05);
+        }
+
+        .experience-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .experience-item p {
+            color: white;
+        }
+
+        .packages {
+            text-align: center;
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .package-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .package-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .package-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(45deg, #ff6b6b, #d4336a);
+        }
+
+        .package-card.featured {
+            border: 3px solid #d4336a;
+            transform: scale(1.05);
+        }
+
+        .package-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #d4336a;
+            margin-bottom: 1rem;
+        }
+
+        .package-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .package-features li {
+            padding: 0.5rem 0;
+            color: #666;
+        }
+
+        .package-features li::before {
+            content: '♥';
+            color: #d4336a;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #d4336a;
+        }
+
+        .contact-info {
+            background: rgba(212, 51, 106, 0.1);
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .contact-item h3 {
+            color: #d4336a;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .attractions-grid,
+            .packages-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">Feliz Aniversario</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#destinos">Destinos</a></li>
+                <li><a href="#paquetes">Paquetes</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Budapest Romántico</h1>
+            <p>Descubre la magia del Danubio en la ciudad más romántica de Europa Oriental. Una escapada perfecta para enamorarse una vez más.</p>
+            <a href="#paquetes" class="cta-button">Reserva tu Escapada</a>
+        </div>
+    </section>
+
+    <section id="destinos" class="section">
+        <div class="container">
+            <h2 class="section-title">Lugares que Enamorarán</h2>
+            <div class="attractions-grid">
+                <div class="attraction-card">
+                    <div class="card-image" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/20190502_Zamek_w_Budapeszcie_0647_1862_DxO.jpg/2560px-20190502_Zamek_w_Budapeszcie_0647_1862_DxO.jpg')"></div>
+                    <div class="card-content">
+                        <h3>Castillo de Buda</h3>
+                        <p>Pasea de la mano por los jardines del castillo mientras contemplas las vistas panorámicas del Danubio. Al atardecer, las luces doradas crean el ambiente perfecto para una declaración de amor.</p>
+                    </div>
+                </div>
+
+                <div class="attraction-card">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1541849546-216549ae216d?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3')"></div>
+                    <div class="card-content">
+                        <h3>Puente de las Cadenas</h3>
+                        <p>El puente más emblemático de Budapest se ilumina por las noches creando una atmósfera mágica. Camina bajo las estrellas y haz que cada paso sea inolvidable.</p>
+                    </div>
+                </div>
+
+                <div class="attraction-card">
+                    <div class="card-image" style="background-image: url('https://i0.wp.com/budapestenespanol.com/wp-content/uploads/2023/03/szechenyi-banos-termales-entrada.jpg?zoom=2&resize=300%2C300&ssl=1')"></div>
+                    <div class="card-content">
+                        <h3>Baños Termales Széchenyi</h3>
+                        <p>Relajaos juntos en las aguas termales más famosas de Europa. Un spa natural al aire libre donde el tiempo se detiene y solo importan vosotros dos.</p>
+                    </div>
+                </div>
+
+                <div class="attraction-card">
+                    <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1541849546-216549ae216d?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3')"></div>
+                    <div class="card-content">
+                        <h3>Parlamento Húngaro</h3>
+                        <p>Admira la arquitectura más impresionante de Budapest desde ambas orillas del Danubio. Sus cúpulas neogóticas se reflejan en las aguas como un sueño hecho realidad.</p>
+                    </div>
+                </div>
+
+                <div class="attraction-card">
+                    <div class="card-image" style="background-image: url('https://i0.wp.com/budapestenespanol.com/wp-content/uploads/2024/04/mol-campus-portada-budapest-en-espanol.jpg?w=1140&ssl=1')"></div>
+                    <div class="card-content">
+                        <h3>Mirador MOL Campus</h3>
+                        <p>El mirador más moderno de Budapest ofrece vistas espectaculares de 360° desde las alturas. Un lugar único donde la ciudad se extiende ante vosotros como un mapa de sueños.</p>
+                    </div>
+                </div>
+
+                <div class="attraction-card">
+                    <div class="card-image" style="background-image: url('https://i0.wp.com/budapestenespanol.com/wp-content/uploads/2022/03/bastion-pescadores-budapest-hungria.jpg?w=1440&ssl=1')"></div>
+                    <div class="card-content">
+                        <h3>Bastión de los Pescadores</h3>
+                        <p>El mirador más romántico de Budapest. Sus torres de cuento de hadas y sus vistas al Danubio lo convierten en el lugar perfecto para ver el amanecer juntos.</p>
+                    </div>
+                </div>
+
+                <div class="attraction-card">
+                    <div class="card-image" style="background-image: url('https://i0.wp.com/budapestenespanol.com/wp-content/uploads/2022/05/varosliget.jpg?w=1440&ssl=1')"></div>
+                    <div class="card-content">
+                        <h3>Parque de la Ciudad (Városliget)</h3>
+                        <p>Un oasis verde en el corazón de Budapest perfecto para paseos románticos. Entre lagos, senderos y jardines encontraréis el lugar ideal para crear recuerdos inolvidables en pareja.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section id="paquetes" class="section packages">
+        <div class="container">
+            <h2 class="section-title">Paquetes Románticos</h2>
+            <div class="packages-grid">
+                <div class="package-card">
+                    <h3>Escapada Clásica</h3>
+                    <div class="price">€599</div>
+                    <ul class="package-features">
+                        <li>3 noches en hotel 4 estrellas</li>
+                        <li>Desayuno incluido</li>
+                        <li>Tour guiado por el casco histórico</li>
+                        <li>Entrada a los baños Széchenyi</li>
+                        <li>Traslados aeropuerto-hotel</li>
+                    </ul>
+                    <a href="#contacto" class="cta-button">Reservar Ahora</a>
+                </div>
+
+                <div class="package-card featured">
+                    <h3>Con Guille</h3>
+                    <div class="price">€0</div>
+                    <ul class="package-features">
+                        <li>4 noches en suite romántica 5 estrellas</li>
+                        <li>Media pensión</li>
+                        <li>Crucero nocturno por el Danubio</li>
+                        <li>Cena romántica con vistas</li>
+                        <li>Spa de parejas incluido</li>
+                        <li>Champán de bienvenida</li>
+                        <li>Fotografía profesional</li>
+                    </ul>
+                    <a href="https://wa.me/34610511479?text=❤️❤️❤️%20Vámonos%20a%20Budapest!!%20❤️❤️❤️❤️❤️❤️" class="cta-button">¡El Más Popular!</a>
+                </div>
+
+                <div class="package-card">
+                    <h3>Fin de Semana</h3>
+                    <div class="price">€399</div>
+                    <ul class="package-features">
+                        <li>2 noches en hotel boutique</li>
+                        <li>Desayuno continental</li>
+                        <li>Visita guiada al Parlamento</li>
+                        <li>Entrada al Castillo de Buda</li>
+                        <li>Mapa turístico personalizado</li>
+                    </ul>
+                    <a href="#contacto" class="cta-button">Perfecto para Probar</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section contact-info">
+        <div class="container">
+            <h2 class="section-title">¿Por qué Elegir Budapest?</h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <h3>🏆 Ciudad Patrimonio UNESCO</h3>
+                    <p>Un destino reconocido mundialmente por su belleza arquitectónica y patrimonio cultural único.</p>
+                </div>
+                <div class="contact-item">
+                    <h3>💰 Excelente Relación Calidad-Precio</h3>
+                    <p>Disfruta de lujo europeo a precios más accesibles que otras capitales del continente.</p>
+                </div>
+                <div class="contact-item">
+                    <h3>🍽️ Gastronomía Excepcional</h3>
+                    <p>Desde el famoso goulash hasta vinos locales premiados, una experiencia culinaria inolvidable.</p>
+                </div>
+                <div class="contact-item">
+                    <h3>✈️ Fácil Accesibilidad</h3>
+                    <p>Vuelos directos desde España y conexiones excelentes con toda Europa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contacta con Nosotros</h3>
+                    <p>📞 +34610511479</p>
+                    <p>✉️ guillermo@zndrke.com</p>
+                    <p>🏢 Tenerife, Canarias</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Síguenos</h3>
+                    <p>Instagram: @felizaniversario</p>
+                    <p>Facebook: Feliz Aniversario</p>
+                    <p>TikTok: @felizaniversario_oficial</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Información</h3>
+                    <p>Licencia de Agencia: CICMA-1234</p>
+                    <p>Seguro de Viajes Incluido</p>
+                    <p>Atención 24/7 durante tu viaje</p>
+                </div>
+            </div>
+            <hr style="margin: 2rem 0; opacity: 0.3;">
+            <p>&copy; 2025 Feliz Aniversario. Todos los derechos reservados. Haz realidad tus sueños románticos.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling para los enlaces de navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Efecto parallax suave en el hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        // Animación de aparición para las tarjetas
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Aplicar animación a todas las tarjetas
+        document.querySelectorAll('.attraction-card, .package-card, .experience-item, .contact-item, .gallery-item').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
